@@ -2,6 +2,7 @@
 <p class="small">Messages submitted through the site contact form.</p>
 
 <% if @messages.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -25,6 +26,7 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No contact messages yet.</p>

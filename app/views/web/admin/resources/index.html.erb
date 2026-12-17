@@ -2,6 +2,7 @@
 <p class="small">Showing recent records for <strong><%= @model_name %></strong>. Click an item to view details.</p>
 
 <% if @records.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -22,6 +23,7 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No <%= @model_name.pluralize.downcase %> yet.</p>

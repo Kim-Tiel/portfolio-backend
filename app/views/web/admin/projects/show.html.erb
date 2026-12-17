@@ -11,7 +11,8 @@
 
 <div class="card mt">
   <p class="small">Image<%= ' (default placeholder — none uploaded)' unless @project.image.attached? %></p>
-  <img src="<%= @project.image_url %>" alt="<%= @project.title %>" style="max-height: 200px; border-radius: 8px;" />
+  <%# The public API keeps its own dark placeholder; the admin shows a blue glass one that matches this theme. %>
+  <img class="project-image" src="<%= @project.image.attached? ? @project.image_url : image_path('project-placeholder-admin.svg') %>" alt="<%= @project.title %>" />
 </div>
 
 <div class="card mt">

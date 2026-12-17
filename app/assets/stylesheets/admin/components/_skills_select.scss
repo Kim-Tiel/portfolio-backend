@@ -41,25 +41,50 @@
   margin-top: 10px;
 }
 
+// Read-only skill tags on show pages (.badge inside the chip row): same
+// body font and soft blue pill as the rest of the theme, left-aligned with
+// the card's heading, with room between the heading and the first row.
+.card .skills-select-chips { margin-top: 14px; gap: 8px }
+.skills-select-chips .badge {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 6px 14px;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid rgba(47, 107, 255, 0.22);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.25s;
+}
+.skills-select-chips .badge:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: var(--glow-sm);
+}
+
 .skills-select-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 2px 4px 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--ink-2);
+  border: none;
+  background: var(--gradient);
+  box-shadow: var(--glow-sm);
   font-size: 12px;
+  font-weight: 600;
   color: #fff;
 }
 
 .skills-select-chip-remove {
   border: none;
   background: none;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 14px;
   line-height: 1;
-  padding: 2px 4px;
+  padding: 2px 5px;
+  border-radius: 50%;
   cursor: pointer;
+  transition: background 0.25s, color 0.25s;
 }
-.skills-select-chip-remove:hover { color: var(--danger) }
+.skills-select-chip-remove:hover { color: #fff; background: rgba(255, 255, 255, 0.28) }

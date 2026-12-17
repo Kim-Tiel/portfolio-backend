@@ -1,58 +1,67 @@
-// Login page manifest — shares the admin design tokens but stays a
-// standalone page (no header/sidebar chrome) since it renders pre-auth.
+// Login page manifest — shares the admin design tokens (including the blue
+// ambient light on <body>) but stays a standalone page: no header/sidebar,
+// since it renders pre-auth.
 @import "admin/variables";
 @import "admin/components/buttons";
 
-// The layout no longer hardcodes a black body background inline (that was
-// the pre-redesign look) — restate it here as the themed --ink token so
-// removing that inline style didn't quietly leave the page on the light
-// background _variables.scss sets for the public-site-toned admin content.
-body { background: var(--ink) }
+@keyframes login-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.98) }
+  to { opacity: 1; transform: none }
+}
 
-.full-width { display: block; width: 100%; margin-top: 20px; font-size: 15px; padding: 10px }
+.full-width { display: block; width: 100%; margin-top: 22px; font-size: 15px; padding: 12px }
 
 .wrap {
   position: relative;
-  max-width: 400px;
-  margin: 10vh auto;
-  background: var(--surface);
-  padding: 32px;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  max-width: 410px;
+  margin: 12vh auto;
+  padding: 38px 34px 30px;
   text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass), 0 30px 70px -24px rgba(47, 107, 255, 0.5);
+  animation: login-rise 0.7s var(--ease) both;
 }
 
-.wrap::before,
-.wrap::after {
+// Bright blue sheen along the top edge — the same detail the admin cards carry.
+.wrap::before {
   content: "";
   position: absolute;
-  width: 8px;
-  height: 8px;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
   pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(47, 107, 255, 0.7), rgba(90, 169, 255, 0.7), transparent);
 }
-.wrap::before { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent) }
-.wrap::after { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent-2); border-right: 2px solid var(--accent-2) }
 
-// Text brand mark — matches the public frontend's plain "KT." wordmark
-// (no image, no circle) instead of the old logo.png orb, so the login
-// screen and the public site read as the same product.
+// Text brand mark — the plain "KT." wordmark in a glowing blue tile.
 .brand-mark {
-  display: block;
-  margin: 0 auto 16px;
-  font-size: 32px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  font-size: 22px;
   font-weight: 700;
-  color: var(--text);
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--gradient);
+  box-shadow: var(--glow-md), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
 }
 
 .wrap h1 {
-  font-size: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin: 0 0 4px;
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
-.wrap .subtitle { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); margin: 0 0 20px }
+.wrap .subtitle { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); margin: 0 0 22px }
 
 .wrap form { text-align: left }
 
@@ -60,32 +69,43 @@ body { background: var(--ink) }
 .wrap input[type="email"],
 .wrap input[type="password"] {
   width: 100%;
-  padding: 10px;
+  padding: 12px 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   margin-top: 6px;
   font-family: inherit;
   font-size: 15px;
-  background: var(--ink);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--text);
+  transition: border-color 0.25s, box-shadow 0.3s var(--ease), background 0.25s;
 }
+.wrap input[type="email"]:hover,
+.wrap input[type="password"]:hover { border-color: rgba(47, 107, 255, 0.4) }
 .wrap input[type="email"]:focus,
-.wrap input[type="password"]:focus { outline: 2px solid var(--accent); outline-offset: 1px }
+.wrap input[type="password"]:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--glow-ring), var(--glow-sm);
+}
 
-.wrap .form-links { margin-top: 16px; font-size: 13px; text-align: center }
-.wrap .form-links a { color: var(--accent) }
+.wrap .form-links { margin-top: 18px; font-size: 13px; text-align: center }
+.wrap .form-links a { color: var(--accent-strong) }
 
 .result {
   position: fixed;
   top: 16px;
   right: 16px;
-  max-width: 260px;
-  font-size: 12px;
+  max-width: 280px;
+  font-size: 13px;
   margin-top: 0;
-  padding: 6px 10px;
-  border-radius: var(--radius);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  padding: 10px 14px;
+  border-radius: 14px;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 40px -14px rgba(47, 107, 255, 0.4);
   z-index: 10;
 }
-.result.error { color: var(--danger); background: var(--danger-bg) }
-.result.ok { color: var(--ok); background: var(--ok-bg) }
+.result.error { color: var(--danger); background: rgba(255, 244, 244, 0.85) }
+.result.ok { color: var(--ok); background: rgba(240, 252, 246, 0.85) }

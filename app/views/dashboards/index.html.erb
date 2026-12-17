@@ -1,5 +1,6 @@
 <section class="card hero">
-  <h2>Welcome to the CMS</h2>
+  <p class="eyebrow" data-today>Admin overview</p>
+  <h2 data-greeting>Welcome back</h2>
   <p class="muted login-info">Signed in as <strong><%= current_admin&.email || 'Unknown' %></strong></p>
 </section>
 
@@ -48,7 +49,7 @@
     <section class="card mt">
       <h3>Skills by category</h3>
       <% if @skills_by_category.any? %>
-        <%= bar_chart @skills_by_category, colors: ['#a78bfa'], library: { plugins: { legend: { display: false } } } %>
+        <%= bar_chart @skills_by_category, colors: ['#2f6bff'], library: { plugins: { legend: { display: false } }, scales: { x: { grid: { color: 'rgba(47,107,255,0.08)' } }, y: { grid: { color: 'rgba(47,107,255,0.08)' } } } }, dataset: { borderRadius: 8, borderSkipped: false } %>
       <% else %>
         <div class="empty-state">
           <p>No skills yet.</p>
@@ -72,7 +73,7 @@
 
     <section class="card mt">
       <h3>Messages, last 14 days</h3>
-      <%= column_chart @contact_messages_by_day, colors: ['#a855f7'], library: { plugins: { legend: { display: false } } } %>
+      <%= column_chart @contact_messages_by_day, colors: ['#5aa9ff'], library: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(47,107,255,0.08)' } } } }, dataset: { borderRadius: 6, borderSkipped: false } %>
     </section>
   </div>
 </div>

@@ -2,6 +2,7 @@
 <p class="small">Short messages submitted by visitors; approve to publish.</p>
 
 <% if @entries.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -30,6 +31,7 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No memory log entries yet.</p>

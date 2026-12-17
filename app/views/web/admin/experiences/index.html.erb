@@ -9,6 +9,7 @@
 </div>
 
 <% if @experiences.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -34,6 +35,7 @@
     </tbody>
   </table>
   <%= paginate @experiences %>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No experiences yet.</p>
