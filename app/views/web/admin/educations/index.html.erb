@@ -9,6 +9,7 @@
 </div>
 
 <% if @educations.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -35,6 +36,7 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No education entries yet.</p>

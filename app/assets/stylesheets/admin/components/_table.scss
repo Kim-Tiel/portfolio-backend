@@ -7,12 +7,13 @@
 
 .table th {
   text-align: left;
-  padding: 10px;
-  font-size: 12px;
+  padding: 10px 12px;
+  font-size: 11.5px;
   font-family: ui-monospace, monospace;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  letter-spacing: 0.06em;
+  color: var(--accent-strong);
+  opacity: 0.8;
   border-bottom: 1px solid var(--line-strong);
 }
 
@@ -25,12 +26,43 @@
 }
 
 .table td {
-  padding: 10px;
-  vertical-align: top;
+  padding: 12px;
+  // Middle, not top: a row mixes plain text, pill badges and 40px-tall
+  // buttons, and only a shared centre line keeps them all level.
+  vertical-align: middle;
   border-bottom: 1px solid var(--line);
+  transition: background 0.25s;
 }
 
+// Date / number cells use the same type as the rest of the row, so their
+// text sits on the same baseline and size as the company and role columns
+// (the shared .meta caption style is a smaller mono, which floated them
+// higher). Tabular numerals keep the digits lined up between rows.
+.table td { font-size: 15px; line-height: 1.5 }
+.table td.meta {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// Rows light up softly under the cursor.
+.table tbody tr { transition: background 0.25s }
+.table tbody tr:hover > td { background: rgba(47, 107, 255, 0.055) }
+.table tbody tr:hover > td:first-child { border-radius: 12px 0 0 12px }
+.table tbody tr:hover > td:last-child { border-radius: 0 12px 12px 0 }
+
 .table tbody tr:last-child td { border-bottom: none }
+
+// Tables inside a card (detail rows, highlights) start flush with the card's
+// own heading and text instead of being indented by the cell padding.
+.card .table td:first-child,
+.card .table th:first-child { padding-left: 0 }
+.card .table tbody tr:hover > td:first-child,
+.card .table tbody tr:hover > td:last-child { border-radius: 0 }
+.card .table.detail-table tbody tr:hover > td { background: transparent }
 
 // Create/View/Edit/Delete always sit at the end of the row, right-aligned
 // within their column, so every list page's action buttons line up in
@@ -40,6 +72,17 @@
   text-align: right;
 }
 .table .actions > * + * { margin-left: 6px }
+
+// Links (<a>) and button_to forms (<form><button>) sit on different
+// baselines when inline, which pushed Delete lower than View/Edit. Put all
+// three on the same middle line with matching line-height, and neutralise
+// the form's default margin (!important beats button_to's inline style).
+.table .actions > a,
+.table .actions > form { vertical-align: middle }
+.table .actions > form { display: inline-block !important; margin-top: 0; margin-bottom: 0 }
+.table .actions .primary,
+.table .actions .secondary,
+.table .actions .danger { line-height: 1.4; vertical-align: middle; margin-top: 0; margin-bottom: 0 }
 
 // Detail (key/value) table for show pages.
 .detail-table td:first-child {
@@ -55,4 +98,18 @@
     overflow-x: auto;
     white-space: nowrap;
   }
+}
+
+// List pages: the table lives on its own glass card, so the frosted surface
+// (blur, white edge, blue shadow) is visible on every page, not just the
+// header and sidebar. The card keeps normal cell padding and rounded hover.
+.table-card { margin-top: 20px; padding: 10px 16px 16px }
+.table-card .table { margin-top: 0 }
+.table-card .table td:first-child,
+.table-card .table th:first-child { padding-left: 12px }
+.table-card .table tbody tr:hover > td:first-child { border-radius: 12px 0 0 12px }
+.table-card .table tbody tr:hover > td:last-child { border-radius: 0 12px 12px 0 }
+.table-card .pagination { margin-top: 16px }
+@media (max-width: 880px) {
+  .table-card { padding: 6px 8px 12px }
 }

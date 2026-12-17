@@ -2,6 +2,7 @@
 <p class="small">Admin accounts with access to this dashboard.</p>
 
 <% if @admins.any? %>
+  <div class="card table-card">
   <table class="table">
     <thead>
       <tr>
@@ -24,6 +25,7 @@
       <% end %>
     </tbody>
   </table>
+  </div>
 <% else %>
   <div class="empty-state">
     <p>No admins yet.</p>

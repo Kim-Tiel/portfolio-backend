@@ -7,7 +7,8 @@
   overflow: hidden;
   flex: 0 0 160px;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,6 +17,20 @@
 .avatar-initial { font-size: 34px; color: var(--accent-strong); font-weight: 700 }
 .hero-info h1 { margin: 0; font-size: 28px }
 .hero-info p.lead { color: var(--muted); margin-top: 6px }
+
+// The hero's lower block (employment type, selected projects) sits below the
+// profile summary with a divider and clear space, not directly under the
+// Edit button.
+.hero .projects {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.hero-info .mt { margin-top: 18px }
+.hero-info p.mt { margin-top: 14px; margin-bottom: 0 }
+.hero-info p.mt > p { margin: 0 0 10px }
+.hero-info p.mt > p:last-child { margin-bottom: 0 }
+.profile-hero { gap: 28px }
 
 .stats { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap }
 .stat {
@@ -28,7 +43,7 @@
 .stat h3 { margin: 0; font-size: 18px; font-family: ui-monospace, monospace }
 .stat p { margin: 6px 0 0; color: var(--muted); font-size: 13px }
 
-.stack-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px }
+.stack-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0 }
 .chip {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -46,10 +61,29 @@
 
 .project-card {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
   padding: 14px;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -16px rgba(47, 107, 255, 0.45);
+}
+// Project image on the show page: a glass-framed tile that lines up with the
+// card's left padding and the text above it.
+.project-image {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+.chip { transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), color 0.25s }
+.chip:hover { transform: translateY(-2px); box-shadow: var(--glow-sm); color: var(--accent-strong) }
 
 @media (max-width: 880px) {
   .profile-hero { flex-direction: column; align-items: flex-start }

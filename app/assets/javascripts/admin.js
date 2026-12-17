@@ -6,6 +6,7 @@
 //= require admin/components/skills_select
 //= require admin/components/range_slider
 //= require admin/components/confirm_modal
+//= require admin/components/glow
 //= require admin/pages/profile
 
 // Manifest file for admin JS; specific behaviours live in the required files above.

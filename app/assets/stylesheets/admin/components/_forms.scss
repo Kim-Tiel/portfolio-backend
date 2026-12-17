@@ -1,17 +1,23 @@
 /* Form fields and error summaries. */
 .input {
   width: 100%;
-  padding: 8px 10px;
+  padding: 10px 12px;
   border-radius: var(--radius);
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.7);
   font-family: inherit;
   font-size: 14px;
   color: var(--text);
+  transition: border-color 0.25s, box-shadow 0.3s var(--ease), background 0.25s;
 }
+.input:hover { border-color: rgba(47, 107, 255, 0.4) }
+// Focus lifts the field and wraps it in a soft blue glow instead of the
+// browser's default outline.
 .input:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--glow-ring), var(--glow-sm);
 }
 
 label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; text-transform: capitalize }
@@ -42,20 +48,22 @@ label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; t
 // whole selector (not just the unsupported part) if combined into one.
 .range-slider::-webkit-slider-thumb {
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--gradient);
   border: 2px solid var(--paper);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--glow-sm);
+  transition: transform 0.3s var(--ease);
 }
+.range-slider::-webkit-slider-thumb:hover { transform: scale(1.18) }
 .range-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--gradient);
   border: 2px solid var(--paper);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--glow-sm);
 }
 
 .range-value {
@@ -114,14 +122,17 @@ label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; t
 
 .form-errors {
   position: fixed;
-  top: 90px;
+  top: calc(var(--hdr-h) + 36px);
   right: 16px;
   z-index: 100;
-  max-width: 280px;
-  background: var(--danger-bg);
-  border: 1px solid var(--danger);
-  padding: 10px 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  max-width: 300px;
+  background: linear-gradient(150deg, rgba(255, 240, 241, 0.9), rgba(255, 255, 255, 0.7));
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid rgba(229, 72, 77, 0.4);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 18px 40px -14px rgba(229, 72, 77, 0.4);
 }
 .form-errors p { color: var(--danger); font-weight: 700; font-size: 12px; margin: 0 0 4px }
 .form-errors ul { margin: 0; padding-left: 18px; color: var(--danger); font-size: 12px }

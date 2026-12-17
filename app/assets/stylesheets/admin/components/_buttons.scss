@@ -3,21 +3,66 @@
 .secondary,
 .danger {
   display: inline-block;
-  padding: 8px 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 9px 18px;
   border-radius: var(--radius);
+  text-align: center;
   text-decoration: none;
   font-family: inherit;
   font-weight: 600;
   font-size: 14px;
   border: 1px solid transparent;
   cursor: pointer;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.25s,
+    color 0.25s, border-color 0.25s, filter 0.25s;
+}
+.primary:hover, .secondary:hover, .danger:hover { text-decoration: none }
+.primary:active, .secondary:active, .danger:active { transform: translateY(0) scale(0.98) }
+
+.primary {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: var(--glow-sm), 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+}
+.primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: var(--glow-md), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+}
+// Light sweep across link-style primary buttons (inputs ignore pseudo-elements).
+.primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  left: -80%;
+  transform: skewX(-20deg);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.7s var(--ease);
+}
+.primary:hover::after { left: 130% }
+
+.secondary {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.secondary:hover {
+  background: #fff;
+  color: var(--accent-strong);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--glow-sm);
 }
 
-.primary { background: var(--gradient); color: #fff }
-.primary:hover { filter: brightness(1.1) }
-
-.secondary { background: var(--surface); color: var(--text); border-color: var(--line-strong) }
-.secondary:hover { background: var(--paper) }
-
-.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger) }
-.danger:hover { background: var(--danger); color: #fff }
+.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(229, 72, 77, 0.4) }
+.danger:hover {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -8px rgba(229, 72, 77, 0.55);
+}
