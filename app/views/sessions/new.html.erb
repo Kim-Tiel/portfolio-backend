@@ -6,31 +6,39 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <title>Sign in · Portfolio CMS</title>
   <%= stylesheet_link_tag 'sessions', media: 'all' %>
+  <%= javascript_include_tag 'sessions', defer: true %>
 </head>
 <body>
-  <div class="wrap">
+  <%# Outside the card on purpose: the card has a backdrop-filter, which would
+      otherwise pin these fixed-position messages to the card instead of the
+      top-right of the screen. %>
+  <% if flash[:alert] %>
+    <div class="result error" role="alert"><%= flash[:alert] %></div>
+  <% end %>
+  <% if flash[:notice] %>
+    <div class="result ok" role="status"><%= flash[:notice] %></div>
+  <% end %>
+
+  <div class="wrap<%= ' shake' if flash[:alert] %>">
     <span class="brand-mark">KT.</span>
-    <h1>Admin Login</h1>
-    <p class="subtitle">Portfolio CMS</p>
 
-    <% if flash[:alert] %>
-      <div class="result error"><%= flash[:alert] %></div>
-    <% end %>
-    <% if flash[:notice] %>
-      <div class="result ok"><%= flash[:notice] %></div>
-    <% end %>
+    <div class="stagger">
+      <h1 style="--i:0">Admin Login</h1>
+      <p class="subtitle" style="--i:1">Portfolio CMS</p>
 
-    <%= form_tag login_path, method: :post do %>
-      <label for="email">Email</label>
-      <%= email_field_tag :email, nil, id: 'email', required: true, autocomplete: 'username' %>
+      <%= form_tag login_path, method: :post, style: '--i:2' do %>
+        <label for="email" style="--i:2">Email</label>
+        <%= email_field_tag :email, nil, id: 'email', required: true, autocomplete: 'username' %>
 
-      <label for="password">Password</label>
-      <%= password_field_tag :password, nil, id: 'password', required: true, autocomplete: 'current-password' %>
+        <label for="password" style="--i:3">Password</label>
+        <%= password_field_tag :password, nil, id: 'password', required: true, autocomplete: 'current-password',
+                               class: ('invalid' if flash[:alert]), 'aria-invalid': (flash[:alert] ? 'true' : nil) %>
 
-      <%= submit_tag 'Sign in', class: 'primary full-width' %>
-    <% end %>
+        <%= button_tag 'Sign in', type: 'submit', class: 'primary full-width', style: '--i:4', data: { loading_text: 'Signing in…' } %>
+      <% end %>
 
-    <p class="form-links"><%= link_to 'Forgot password?', new_password_reset_path %></p>
+      <p class="form-links" style="--i:5"><%= link_to 'Forgot password?', new_password_reset_path %></p>
+    </div>
   </div>
 
 </body>
