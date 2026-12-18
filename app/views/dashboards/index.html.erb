@@ -49,7 +49,12 @@
     <section class="card mt">
       <h3>Skills by category</h3>
       <% if @skills_by_category.any? %>
-        <%= bar_chart @skills_by_category, colors: ['#2f6bff'], library: { plugins: { legend: { display: false } }, scales: { x: { grid: { color: 'rgba(47,107,255,0.08)' } }, y: { grid: { color: 'rgba(47,107,255,0.08)' } } } }, dataset: { borderRadius: 8, borderSkipped: false } %>
+        <% total_skills = @skills_by_category.values.sum %>
+        <p class="chart-sub"><%= pluralize(total_skills, 'skill') %> across <%= pluralize(@skills_by_category.size, 'category') %></p>
+        <div class="skills-chart" data-skills-chart="<%= @skills_by_category.to_json %>">
+          <div class="chart-box"><canvas aria-label="Skills by category: <%= @skills_by_category.map { |name, n| "#{name} #{n}" }.join(', ') %>" role="img"></canvas></div>
+          <ul class="chart-legend"></ul>
+        </div>
       <% else %>
         <div class="empty-state">
           <p>No skills yet.</p>
@@ -73,7 +78,14 @@
 
     <section class="card mt">
       <h3>Messages, last 14 days</h3>
-      <%= column_chart @contact_messages_by_day, colors: ['#5aa9ff'], library: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(47,107,255,0.08)' } } } }, dataset: { borderRadius: 6, borderSkipped: false } %>
+      <% message_total = @contact_messages_by_day.values.sum %>
+      <p class="chart-sub"><%= message_total.zero? ? 'No messages yet' : pluralize(message_total, 'message') %></p>
+      <div class="chart-box chart-box-line" data-messages-chart="<%= @contact_messages_by_day.map { |day, n| [day.strftime('%b %-d'), n] }.to_json %>">
+        <canvas aria-label="Messages per day, last 14 days: <%= message_total %> in total" role="img"></canvas>
+        <% if message_total.zero? %>
+          <p class="chart-empty">Nothing in the last 14 days</p>
+        <% end %>
+      </div>
     </section>
   </div>
 </div>

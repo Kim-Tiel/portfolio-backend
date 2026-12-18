@@ -102,8 +102,57 @@
 .health-pending .health-dot { background: var(--line-strong) }
 .health-pending { color: var(--muted) }
 
-// Charts get a little breathing room inside their card.
-.card [id^="chart-"] { margin-top: 14px }
+// Charts: drawn by admin/components/charts.js into a fixed-height box.
+.chart-sub { margin: 2px 0 14px; font-size: 12.5px; color: var(--muted) }
+.chart-box { position: relative; height: 230px }
+.skills-chart {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+.skills-chart .chart-box { height: 220px }
+.chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.chart-legend li:hover { background: rgba(47, 107, 255, 0.07) }
+.chart-legend i { flex: none; width: 10px; height: 10px; border-radius: 50% }
+.chart-legend .bar {
+  flex: 1;
+  min-width: 40px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.chart-legend .bar span { display: block; height: 100%; border-radius: 99px }
+.chart-legend b { font-variant-numeric: tabular-nums }
+.chart-empty {
+  position: absolute;
+  inset: 0 0 26px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  pointer-events: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  .skills-chart { grid-template-columns: minmax(0, 1fr) }
+}
 
 @media (min-width: 1360px) {
   .stat-cards { grid-template-columns: repeat(6, minmax(0, 1fr)) }
