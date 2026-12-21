@@ -6,8 +6,10 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <title>Password reset · Portfolio CMS</title>
   <%= stylesheet_link_tag 'sessions', media: 'all' %>
+  <%= render 'shared/theme_head' %>
 </head>
 <body>
+  <%= render 'shared/theme_toggle', floating: true %>
   <div class="wrap">
     <span class="brand-mark">KT.</span>
     <h1>Password Reset</h1>

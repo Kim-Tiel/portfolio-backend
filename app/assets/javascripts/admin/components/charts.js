@@ -1,32 +1,57 @@
 // Dashboard charts, drawn straight with Chart.js. The numbers come from the
 // page as data-* attributes (see dashboards/index.html.erb); nothing is
 // inlined because the CSP only allows scripts from our own origin.
+//
+// Colours come from the --chart-* CSS tokens (see admin/_variables.scss), so
+// the charts follow the light/dark theme; theme.js fires `themechange` and
+// everything is redrawn.
 (function () {
-  const INK = '#0b1b3a'
-  const MUTED = '#5c6b8a'
   const ACCENT = '#2f6bff'
   const FONT = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif'
-  // Dark to light, so the biggest slice reads first.
-  const SLICES = ['#1d4fd8', '#2f6bff', '#5aa9ff', '#a9d1ff', '#7c8cff', '#c9d6ff']
+  // Biggest slice first. The light set runs dark to light; the dark set runs
+  // bright to soft so every slice stays visible on navy.
+  const SLICES = {
+    light: ['#1d4fd8', '#2f6bff', '#5aa9ff', '#a9d1ff', '#7c8cff', '#c9d6ff'],
+    dark: ['#5aa9ff', '#2f6bff', '#8fc4ff', '#3d5afe', '#b3d4ff', '#7c8cff']
+  }
 
-  const tooltip = {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    titleColor: INK,
-    bodyColor: MUTED,
-    borderColor: 'rgba(47, 107, 255, 0.22)',
-    borderWidth: 1,
-    padding: { x: 12, y: 9 },
-    cornerRadius: 12,
-    displayColors: false,
-    caretSize: 0,
-    titleFont: { weight: '700', size: 13 },
-    bodyFont: { size: 12 }
+  function token(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+  }
+
+  function themeName() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+  }
+
+  function palette() {
+    return {
+      ink: token('--chart-ink'),
+      muted: token('--chart-muted'),
+      grid: token('--chart-grid'),
+      sliceBorder: token('--chart-slice-border'),
+      point: token('--chart-point'),
+      slices: SLICES[themeName()],
+      tooltip: {
+        backgroundColor: token('--chart-tip-bg'),
+        titleColor: token('--chart-ink'),
+        bodyColor: token('--chart-muted'),
+        borderColor: token('--chart-tip-border'),
+        borderWidth: 1,
+        padding: { x: 12, y: 9 },
+        cornerRadius: 12,
+        displayColors: false,
+        caretSize: 0,
+        titleFont: { weight: '700', size: 13 },
+        bodyFont: { size: 12 }
+      }
+    }
   }
 
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's') }
 
   // The skill total sits in the middle of the ring.
-  const centerText = {
+  function centerTextPlugin(colors) {
+    return {
     id: 'centerText',
     afterDraw: function (chart) {
       const a = chart.chartArea
@@ -37,19 +62,20 @@
       ctx.save()
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
-      ctx.fillStyle = INK
+      ctx.fillStyle = colors.ink
       ctx.font = '700 34px ' + FONT
       ctx.fillText(total, x, y - 8)
-      ctx.fillStyle = MUTED
+      ctx.fillStyle = colors.muted
       ctx.font = '500 12px ' + FONT
       ctx.fillText(total === 1 ? 'skill' : 'skills', x, y + 16)
       ctx.restore()
     }
+    }
   }
 
-  function drawSkills(root) {
+  function drawSkills(root, p) {
     const entries = Object.entries(JSON.parse(root.dataset.skillsChart))
-    const colors = entries.map(function (_, i) { return SLICES[i % SLICES.length] })
+    const colors = entries.map(function (_, i) { return p.slices[i % p.slices.length] })
     const biggest = Math.max.apply(null, entries.map(function (e) { return e[1] }))
 
     const chart = new Chart(root.querySelector('canvas'), {
@@ -59,7 +85,7 @@
         datasets: [{
           data: entries.map(function (e) { return e[1] }),
           backgroundColor: colors,
-          borderColor: 'rgba(255, 255, 255, 0.95)',
+          borderColor: p.sliceBorder,
           borderWidth: 3,
           borderRadius: 8,
           hoverOffset: 6
@@ -71,15 +97,16 @@
         layout: { padding: 8 },
         plugins: {
           legend: { display: false },
-          tooltip: Object.assign({}, tooltip, { callbacks: { label: function (c) { return plural(c.raw, 'skill') } } })
+          tooltip: Object.assign({}, p.tooltip, { callbacks: { label: function (c) { return plural(c.raw, 'skill') } } })
         }
       },
-      plugins: [centerText]
+      plugins: [centerTextPlugin(p)]
     })
 
     // Legend: name, a small bar scaled to the biggest category, the count.
     // Hovering a row lifts its slice, so the two stay linked.
     const legend = root.querySelector('.chart-legend')
+    legend.textContent = ''
     entries.forEach(function (entry, i) {
       const li = document.createElement('li')
       const dot = document.createElement('i')
@@ -107,7 +134,7 @@
     })
   }
 
-  function drawMessages(box) {
+  function drawMessages(box, p) {
     const rows = JSON.parse(box.dataset.messagesChart)
     new Chart(box.querySelector('canvas'), {
       type: 'line',
@@ -121,7 +148,7 @@
           fill: 'origin',
           pointRadius: 0,
           pointHoverRadius: 6,
-          pointHoverBackgroundColor: '#fff',
+          pointHoverBackgroundColor: p.point,
           pointHoverBorderColor: ACCENT,
           pointHoverBorderWidth: 3,
           backgroundColor: function (ctx) {
@@ -140,7 +167,7 @@
         layout: { padding: { top: 6, right: 6 } },
         plugins: {
           legend: { display: false },
-          tooltip: Object.assign({}, tooltip, { callbacks: { label: function (c) { return plural(c.raw, 'message') } } })
+          tooltip: Object.assign({}, p.tooltip, { callbacks: { label: function (c) { return plural(c.raw, 'message') } } })
         },
         scales: {
           x: { grid: { display: false }, border: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 4, padding: 8 } },
@@ -148,7 +175,7 @@
             beginAtZero: true,
             suggestedMax: 3,
             border: { display: false },
-            grid: { color: 'rgba(47, 107, 255, 0.09)' },
+            grid: { color: p.grid },
             ticks: { precision: 0, stepSize: 1, padding: 10 }
           }
         }
@@ -156,18 +183,28 @@
     })
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function render(animate) {
     const skills = document.querySelector('[data-skills-chart]')
     const messages = document.querySelector('[data-messages-chart]')
     if (!skills && !messages) return
 
+    const p = palette()
     Chart.defaults.font.family = FONT
-    Chart.defaults.color = MUTED
+    Chart.defaults.color = p.muted
     Chart.defaults.font.size = 12
-    Chart.defaults.animation.duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900
+    Chart.defaults.animation.duration = animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 0
     Chart.defaults.animation.easing = 'easeOutQuart'
 
-    if (skills) drawSkills(skills)
-    if (messages) drawMessages(messages)
-  })
+    // Redrawing for a new theme: drop the old charts first.
+    document.querySelectorAll('canvas').forEach(function (canvas) {
+      const existing = Chart.getChart(canvas)
+      if (existing) existing.destroy()
+    })
+
+    if (skills) drawSkills(skills, p)
+    if (messages) drawMessages(messages, p)
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { render(true) })
+  document.addEventListener('themechange', function () { render(false) })
 })()

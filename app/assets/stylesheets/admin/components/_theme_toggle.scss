@@ -1,0 +1,31 @@
+/* Light/dark toggle — a square glass button. Shows the moon in light mode
+   (click for dark) and the sun in dark mode (click for light). Standalone:
+   the login pages use it without loading the admin header styles. */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--btn-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.25s, color 0.25s, background 0.25s;
+}
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--btn-bg-hover);
+  box-shadow: var(--glow-sm);
+}
+.theme-toggle:active { transform: translateY(0) scale(0.96) }
+.theme-toggle svg { width: 18px; height: 18px }
+.theme-toggle .icon-sun { display: none }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block }
+
+// On the login pages there is no header, so the toggle floats top-right.
+.theme-toggle.floating { position: fixed; top: 16px; right: 16px; z-index: 20 }

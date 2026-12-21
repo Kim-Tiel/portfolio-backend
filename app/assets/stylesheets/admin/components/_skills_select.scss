@@ -58,7 +58,7 @@
 }
 .skills-select-chips .badge:hover {
   transform: translateY(-2px);
-  background: #fff;
+  background: var(--btn-bg-hover);
   box-shadow: var(--glow-sm);
 }
 

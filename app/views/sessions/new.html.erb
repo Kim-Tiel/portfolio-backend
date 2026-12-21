@@ -6,9 +6,11 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <title>Sign in · Portfolio CMS</title>
   <%= stylesheet_link_tag 'sessions', media: 'all' %>
+  <%= render 'shared/theme_head' %>
   <%= javascript_include_tag 'sessions', defer: true %>
 </head>
 <body>
+  <%= render 'shared/theme_toggle', floating: true %>
   <%# Outside the card on purpose: the card has a backdrop-filter, which would
       otherwise pin these fixed-position messages to the card instead of the
       top-right of the screen. %>

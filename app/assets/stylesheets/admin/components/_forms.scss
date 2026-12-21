@@ -4,7 +4,7 @@
   padding: 10px 12px;
   border-radius: var(--radius);
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--field-bg);
   font-family: inherit;
   font-size: 14px;
   color: var(--text);
@@ -15,7 +15,7 @@
 // browser's default outline.
 .input:focus {
   outline: none;
-  background: #fff;
+  background: var(--field-bg-focus);
   border-color: var(--accent);
   box-shadow: var(--glow-ring), var(--glow-sm);
 }
@@ -126,7 +126,7 @@ label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; t
   right: 16px;
   z-index: 100;
   max-width: 300px;
-  background: linear-gradient(150deg, rgba(255, 240, 241, 0.9), rgba(255, 255, 255, 0.7));
+  background: linear-gradient(150deg, var(--error-hi), var(--error-lo));
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   border: 1px solid rgba(229, 72, 77, 0.4);
