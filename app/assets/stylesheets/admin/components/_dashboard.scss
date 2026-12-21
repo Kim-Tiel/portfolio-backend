@@ -23,7 +23,7 @@
 .stat-card:hover {
   text-decoration: none;
   transform: translateY(-5px);
-  border-color: #fff;
+  border-color: var(--glass-border-hover);
   box-shadow: var(--shadow-glass), 0 24px 46px -16px rgba(47, 107, 255, 0.55);
 }
 .stat-card::after {
@@ -128,7 +128,7 @@
   font-size: 14px;
   transition: background 0.2s;
 }
-.chart-legend li:hover { background: rgba(47, 107, 255, 0.07) }
+.chart-legend li:hover { background: var(--row-hover) }
 .chart-legend i { flex: none; width: 10px; height: 10px; border-radius: 50% }
 .chart-legend .bar {
   flex: 1;
@@ -171,7 +171,7 @@
 // them is quieter, so the number reads first.
 .stat-card-value {
   font-size: 34px;
-  background: linear-gradient(135deg, #0b1b3a 20%, #2f6bff 120%);
+  background: var(--stat-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

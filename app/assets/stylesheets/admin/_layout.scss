@@ -66,7 +66,7 @@
 
 .hero {
   background-image:
-    radial-gradient(520px 170px at 0% 0%, rgba(90, 169, 255, 0.3), transparent 70%),
+    radial-gradient(520px 170px at 0% 0%, var(--hero-glow), transparent 70%),
     linear-gradient(150deg, var(--glass-hi), var(--glass-lo));
 }
 .hero h2 {
@@ -75,7 +75,7 @@
   font-weight: 700;
   letter-spacing: -0.025em;
   display: inline-block;
-  background: linear-gradient(100deg, #1d4fd8, #4d9bff);
+  background: var(--title-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -150,7 +150,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(rgba(47, 107, 255, 0.14) 1px, transparent 1.2px);
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 55% 35%, #000 10%, transparent 75%);
   mask-image: radial-gradient(ellipse 80% 70% at 55% 35%, #000 10%, transparent 75%);
@@ -191,8 +191,8 @@ body::after {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 30% 40%, rgba(47, 107, 255, 0.38), transparent 70%),
-    radial-gradient(closest-side at 70% 60%, rgba(120, 205, 255, 0.5), transparent 70%);
+    radial-gradient(closest-side at 30% 40%, var(--aurora-1), transparent 70%),
+    radial-gradient(closest-side at 70% 60%, var(--aurora-2), transparent 70%);
   filter: blur(26px);
   animation: aurora 14s ease-in-out infinite alternate;
 }

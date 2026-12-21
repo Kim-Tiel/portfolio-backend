@@ -3,6 +3,7 @@
 // since it renders pre-auth.
 @import "admin/variables";
 @import "admin/components/buttons";
+@import "admin/components/theme_toggle";
 
 @keyframes login-rise {
   from { opacity: 0; transform: translateY(18px) scale(0.98) }
@@ -18,7 +19,7 @@
   padding: 38px 34px 30px;
   text-align: center;
   border-radius: 28px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.4));
+  background: linear-gradient(150deg, var(--wrap-hi), var(--wrap-lo));
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   border: 1px solid var(--glass-border);
@@ -75,7 +76,7 @@
   margin-top: 6px;
   font-family: inherit;
   font-size: 15px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--field-bg);
   color: var(--text);
   transition: border-color 0.25s, box-shadow 0.3s var(--ease), background 0.25s;
 }
@@ -84,7 +85,7 @@
 .wrap input[type="email"]:focus,
 .wrap input[type="password"]:focus {
   outline: none;
-  background: #fff;
+  background: var(--field-bg-focus);
   border-color: var(--accent);
   box-shadow: var(--glow-ring), var(--glow-sm);
 }
@@ -94,7 +95,7 @@
 
 .result {
   position: fixed;
-  top: 16px;
+  top: 66px;
   right: 16px;
   max-width: 280px;
   font-size: 13px;
@@ -107,8 +108,8 @@
   box-shadow: 0 18px 40px -14px rgba(47, 107, 255, 0.4);
   z-index: 10;
 }
-.result.error { color: var(--danger); background: rgba(255, 244, 244, 0.85) }
-.result.ok { color: var(--ok); background: rgba(240, 252, 246, 0.85) }
+.result.error { color: var(--danger); background: var(--result-error-bg) }
+.result.ok { color: var(--ok); background: var(--result-ok-bg) }
 
 // ---------------------------------------------------------------------------
 // Motion. The card still rises as before; everything below adds to it. Each
@@ -160,7 +161,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.55), transparent 60%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), var(--pointer-glow), transparent 60%);
   opacity: var(--glow-o, 0);
   transition: opacity 0.4s;
 }
@@ -195,8 +196,8 @@ button.primary { font-family: inherit }
   animation: flag 0.9s var(--ease) 0.75s both;
 }
 @keyframes flag {
-  from { background: rgba(255, 236, 236, 0.95) }
-  to { background: rgba(255, 255, 255, 0.75) }
+  from { background: var(--invalid-flash) }
+  to { background: var(--field-bg) }
 }
 
 // Flash messages slide in instead of appearing.

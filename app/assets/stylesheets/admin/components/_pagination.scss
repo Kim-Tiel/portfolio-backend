@@ -37,7 +37,7 @@
   color: var(--text);
   text-decoration: none;
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--btn-bg);
   transition: border-color 0.25s, color 0.25s, background 0.25s,
     transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
@@ -45,7 +45,7 @@
 .pagination a:hover {
   border-color: var(--accent);
   color: var(--accent-strong);
-  background: #fff;
+  background: var(--btn-bg-hover);
   text-decoration: none;
   transform: translateY(-2px);
   box-shadow: var(--glow-sm);

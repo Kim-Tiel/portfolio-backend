@@ -61,7 +61,7 @@
 }
 
 .btn {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--btn-bg);
   border: 1px solid var(--line-strong);
   color: var(--text);
   padding: 8px 14px;
@@ -75,7 +75,7 @@
   transform: translateY(-1px);
   border-color: var(--accent);
   color: var(--accent-strong);
-  background: #fff;
+  background: var(--btn-bg-hover);
   box-shadow: var(--glow-sm);
 }
 .btn:active { transform: translateY(0) scale(0.98) }
@@ -84,7 +84,7 @@
 .burger {
   display: none;
   font-size: 18px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--btn-bg);
   border: 1px solid var(--line-strong);
   color: var(--text);
   padding: 7px 11px;

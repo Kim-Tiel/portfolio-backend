@@ -46,12 +46,12 @@
 .primary:hover::after { left: 130% }
 
 .secondary {
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--btn-bg);
   color: var(--text);
   border-color: var(--line-strong);
 }
 .secondary:hover {
-  background: #fff;
+  background: var(--btn-bg-hover);
   color: var(--accent-strong);
   border-color: var(--accent);
   transform: translateY(-1px);

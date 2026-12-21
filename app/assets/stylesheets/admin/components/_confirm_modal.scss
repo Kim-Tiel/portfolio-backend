@@ -24,7 +24,7 @@
 .confirm-modal-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(11, 27, 58, 0.32);
+  background: var(--overlay);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   animation: overlay-in 0.3s ease both;
