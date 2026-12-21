@@ -124,11 +124,19 @@
           pointHoverBackgroundColor: '#fff',
           pointHoverBorderColor: ACCENT,
           pointHoverBorderWidth: 3,
+          // The fade runs from the highest point of the data down to zero, not
+          // across the whole chart height. The y axis always leaves headroom
+          // (suggestedMax), so a top-to-bottom fade was nearly transparent
+          // right where the line is.
           backgroundColor: function (ctx) {
-            const a = ctx.chart.chartArea
-            if (!a) return 'rgba(47, 107, 255, 0.15)'
-            const g = ctx.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom)
-            g.addColorStop(0, 'rgba(47, 107, 255, 0.32)')
+            const chart = ctx.chart
+            const a = chart.chartArea
+            const y = chart.scales && chart.scales.y
+            if (!a || !y) return 'rgba(47, 107, 255, 0.15)'
+            const peak = Math.max.apply(null, rows.map(function (r) { return r[1] }))
+            const top = peak > 0 ? y.getPixelForValue(peak) : a.top
+            const g = chart.ctx.createLinearGradient(0, top, 0, y.getPixelForValue(0))
+            g.addColorStop(0, 'rgba(47, 107, 255, 0.34)')
             g.addColorStop(1, 'rgba(90, 169, 255, 0)')
             return g
           }
