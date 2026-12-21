@@ -24,5 +24,16 @@ RSpec.describe 'Web::Admin::Projects', type: :request do
       expect(response.body).to include('First')
       expect(response.body).to include('Prev')
     end
+
+    it 'shows View, Edit and Delete as icon buttons, each with an accessible name' do
+      project = create(:project)
+      sign_in_as(admin)
+
+      get '/admin/projects'
+
+      expect(response.body).to include(%(aria-label="View"), %(aria-label="Edit"), %(aria-label="Delete"))
+      expect(response.body).to include(%(href="/admin/projects/#{project.id}"))
+      expect(response.body).to include('data-confirm-message')
+    end
   end
 end

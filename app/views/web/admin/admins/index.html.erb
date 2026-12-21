@@ -19,7 +19,7 @@
           <td class="meta"><%= admin.last_login_at&.strftime('%Y-%m-%d %H:%M') || 'Never' %></td>
           <td class="meta"><%= admin.created_at.strftime('%Y-%m-%d %H:%M') %></td>
           <td class="actions">
-            <%= link_to 'View', admin_admin_path(admin), class: 'secondary' %>
+            <%= view_action(admin_admin_path(admin)) %>
           </td>
         </tr>
       <% end %>

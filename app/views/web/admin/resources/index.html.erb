@@ -18,7 +18,7 @@
           <td class="meta"><%= r.id %></td>
           <td><%= (r.respond_to?(:title) && r.title.present?) ? r.title : (r.respond_to?(:name) && r.name.present?) ? r.name : r.to_s %></td>
           <td class="meta"><%= r.try(:created_at)&.strftime('%Y-%m-%d %H:%M') %></td>
-          <td class="actions"><%= link_to 'View', admin_resource_item_path(params[:resource], r), class: 'secondary' %></td>
+          <td class="actions"><%= view_action(admin_resource_item_path(params[:resource], r)) %></td>
         </tr>
       <% end %>
     </tbody>
