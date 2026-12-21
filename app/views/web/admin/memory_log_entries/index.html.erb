@@ -21,11 +21,11 @@
           <td class="meta"><%= e.created_at.strftime('%Y-%m-%d %H:%M') %></td>
           <td><span class="badge <%= e.is_approved ? 'badge-ok' : '' %>"><%= e.is_approved ? 'Approved' : 'Pending' %></span></td>
           <td class="actions">
-            <%= link_to 'View', admin_memory_log_entry_path(e), class: 'secondary' %>
+            <%= view_action(admin_memory_log_entry_path(e)) %>
             <% unless e.is_approved %>
-              <%= button_to 'Approve', approve_admin_memory_log_entry_path(e), method: :post, class: 'primary', form: { style: 'display:inline' } %>
+              <%= approve_action(approve_admin_memory_log_entry_path(e)) %>
             <% end %>
-            <%= button_to 'Delete', admin_memory_log_entry_path(e), method: :delete, data: { confirm: 'Remove?' }, class: 'danger', form: { style: 'display:inline' } %>
+            <%= delete_action(admin_memory_log_entry_path(e), message: 'Remove?') %>
           </td>
         </tr>
       <% end %>

@@ -19,8 +19,8 @@
           <td><%= m.subject.presence || m.body.truncate(60) %></td>
           <td class="meta"><%= m.created_at.strftime('%Y-%m-%d %H:%M') %></td>
           <td class="actions">
-            <%= link_to 'View', admin_contact_message_path(m), class: 'secondary' %>
-            <%= button_to 'Delete', admin_contact_message_path(m), method: :delete, data: { confirm: 'Remove this message?' }, class: 'danger', form: { style: 'display:inline' } %>
+            <%= view_action(admin_contact_message_path(m)) %>
+            <%= delete_action(admin_contact_message_path(m), message: 'Remove this message?') %>
           </td>
         </tr>
       <% end %>
